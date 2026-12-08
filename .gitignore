@@ -13,14 +13,6 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Machine Learning artifacts
-*.pt
-*.pth
-*.ckpt
-*.onnx
-*.h5
-*.keras
-*.safetensors
 
 # Experiment outputs
 wandb/
