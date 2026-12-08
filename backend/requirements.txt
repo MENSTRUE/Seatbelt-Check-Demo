@@ -1,0 +1,2 @@
+﻿# Dependencies will be pinned after backend implementation.
+# Do not assume unverified dependency versions.
