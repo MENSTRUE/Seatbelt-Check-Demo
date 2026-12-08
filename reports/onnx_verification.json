@@ -1,0 +1,11 @@
+{
+  "status": "smoke parity passed",
+  "shape": [
+    1,
+    6,
+    8400
+  ],
+  "max_abs_diff": 0.00030517578125,
+  "sha256": "934d5fdd096a442297cfbeb44fb0fd340f39dd6f4c31fd5321f61c5a3423a4d4",
+  "scope": "one synthetic tensor, not complete parity"
+}

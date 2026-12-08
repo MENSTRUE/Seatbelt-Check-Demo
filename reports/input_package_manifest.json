@@ -1,0 +1,32 @@
+{
+  "day": 52,
+  "created_utc": "2026-12-04T13:23:00.789710+00:00",
+  "method": "ZIP_STORED; source files unchanged",
+  "notes": "Nested ZIP/TAR archives are stored unmodified, not expanded. CRC source audit results separately.",
+  "files": [
+    {
+      "archive_path": "day-52-seatbelt/Seat Belt.v1i.yolov8.zip",
+      "original_path": "D:\\porto\\dataset-archives\\day-52-seatbelt\\Seat Belt.v1i.yolov8.zip",
+      "bytes": 199201172,
+      "source_sha256": "f52e0cc334f04fe9df5cb5fc22425c93cf247c81344254bbaa876c5d389916ee"
+    },
+    {
+      "archive_path": "day-52-seatbelt/SeatBelt detection.v2i.yolov8.zip",
+      "original_path": "D:\\porto\\dataset-archives\\day-52-seatbelt\\SeatBelt detection.v2i.yolov8.zip",
+      "bytes": 223274743,
+      "source_sha256": "c85544948329061173c686e13ef09bbfae36f50ea38ce40a46857e050c70d8eb"
+    },
+    {
+      "archive_path": "day-52-seatbelt/seatbelt-detection.v4i.yolov8.zip",
+      "original_path": "D:\\porto\\dataset-archives\\day-52-seatbelt\\seatbelt-detection.v4i.yolov8.zip",
+      "bytes": 403862959,
+      "source_sha256": "267e20b46569c0e8d5e80df6de641ad478b014efebddab1366ffa3df7c7196d5"
+    },
+    {
+      "archive_path": "day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8.zip",
+      "original_path": "D:\\porto\\dataset-archives\\day-52-seatbelt\\seatbelt_and_mobile_detection.v1i.yolov8.zip",
+      "bytes": 365146568,
+      "source_sha256": "346967fea78a6876e969e736dd34ff59bc9caf928b31869415d80355f7e5598a"
+    }
+  ]
+}

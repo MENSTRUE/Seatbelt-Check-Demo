@@ -1,0 +1,7 @@
+names:
+- seatbelt
+- no_seatbelt
+path: /kaggle/temp/seatbeltcheck_v1/prepared
+test: test/images
+train: train/images
+val: val/images

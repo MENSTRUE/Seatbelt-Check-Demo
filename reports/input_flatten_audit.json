@@ -1,0 +1,27 @@
+{
+  "day": 52,
+  "data_files": 54964,
+  "nested_archives_extracted": 5,
+  "duplicate_entries_retained": [
+    {
+      "original": "day-52-seatbelt/SeatBelt detection.v2i.yolov8__unzipped/data.yaml",
+      "retained_as": "day-52-seatbelt/SeatBelt detection.v2i.yolov8__unzipped/data__duplicate_2.yaml",
+      "same_content": true
+    },
+    {
+      "original": "day-52-seatbelt/SeatBelt detection.v2i.yolov8__unzipped/data.yaml",
+      "retained_as": "day-52-seatbelt/SeatBelt detection.v2i.yolov8__unzipped/data__duplicate_3.yaml",
+      "same_content": true
+    },
+    {
+      "original": "day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8__unzipped/data.yaml",
+      "retained_as": "day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8__unzipped/data__duplicate_2.yaml",
+      "same_content": true
+    },
+    {
+      "original": "day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8__unzipped/data.yaml",
+      "retained_as": "day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8__unzipped/data__duplicate_3.yaml",
+      "same_content": true
+    }
+  ]
+}

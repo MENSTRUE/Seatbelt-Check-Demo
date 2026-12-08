@@ -1,0 +1,104 @@
+{
+  "seat-belt-detection-udcfg": {
+    "key": "seat-belt-detection-udcfg",
+    "path": "/kaggle/input/datasets/loliwibu/day-52-dataset/Seat-Belt Detection.v5i.yolov8__unzipped",
+    "classes": [
+      "seat_belt"
+    ],
+    "url": "https://universe.roboflow.com/2tech/seat-belt-detection-udcfg/dataset/5",
+    "license": "CC BY 4.0",
+    "version": 5,
+    "counts": {
+      "train": 1818,
+      "val": 179,
+      "test": 90
+    },
+    "metadata": {
+      "README.dataset.txt": "# Seat-Belt Detection > 2023-10-12 10:52pm\nhttps://universe.roboflow.com/2tech/seat-belt-detection-udcfg\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n",
+      "README.roboflow.txt": "\nSeat-Belt Detection - v5 2023-10-12 10:52pm\n==============================\n\nThis dataset was exported via roboflow.com on October 12, 2023 at 5:26 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 2087 images.\nHelmet, seat belt are annotated in YOLOv8 format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Auto-contrast via adaptive equalization\n\nThe following augmentation was applied to create 3 versions of each source image:\n* Random shear of between -15\u00b0 to +15\u00b0 horizontally and -15\u00b0 to +15\u00b0 vertically\n* Random brigthness adjustment of between -25 and +25 percent\n* Random Gaussian blur of between 0 and 2.5 pixels\n* Salt and pepper noise was applied to 5 percent of pixels\n\n\n"
+    }
+  },
+  "seat-belt-3qghu": {
+    "key": "seat-belt-3qghu",
+    "path": "/kaggle/input/datasets/loliwibu/day-52-dataset/day-52-seatbelt/Seat Belt.v1i.yolov8__unzipped",
+    "classes": [
+      "NoSeatBelt",
+      "SeatBelt"
+    ],
+    "url": "https://universe.roboflow.com/grad-proj-n8q6d/seat-belt-3qghu/dataset/1",
+    "license": "CC BY 4.0",
+    "version": 1,
+    "counts": {
+      "train": 6111,
+      "val": 285,
+      "test": 158
+    },
+    "metadata": {
+      "README.dataset.txt": "# Seat Belt > 2024-03-13 10:23pm\nhttps://universe.roboflow.com/grad-proj-n8q6d/seat-belt-3qghu\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n",
+      "README.roboflow.txt": "\nSeat Belt - v1 2024-03-13 10:23pm\n==============================\n\nThis dataset was exported via roboflow.com on March 13, 2024 at 7:25 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 6554 images.\nSeatBelt-NoSeatBelt are annotated in YOLOv8 format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* Random rotation of between -15 and +15 degrees\n* Random shear of between -10\u00b0 to +10\u00b0 horizontally and -10\u00b0 to +10\u00b0 vertically\n* Salt and pepper noise was applied to 0.1 percent of pixels\n\n\n"
+    }
+  },
+  "seatbelt-detection-fimwe": {
+    "key": "seatbelt-detection-fimwe",
+    "path": "/kaggle/input/datasets/loliwibu/day-52-dataset/day-52-seatbelt/SeatBelt detection.v2i.yolov8__unzipped",
+    "classes": [
+      "helmet worn",
+      "no seatbelt",
+      "no-helmet",
+      "seatbelt worn"
+    ],
+    "url": "https://universe.roboflow.com/shivam-kumar-tl6qm/seatbelt-detection-fimwe/dataset/2",
+    "license": "CC BY 4.0",
+    "version": 2,
+    "counts": {
+      "train": 3802,
+      "val": 67,
+      "test": 46
+    },
+    "metadata": {
+      "README.dataset.txt": "# SeatBelt detection > 2026-09-18 10:40am\nhttps://universe.roboflow.com/shivam-kumar-tl6qm/seatbelt-detection-fimwe\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n",
+      "README.roboflow.txt": "\nSeatBelt detection - v2 2026-09-18 10:40am\n==============================\n\nThis dataset was exported via roboflow.com on September 18, 2026 at 5:11 AM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 3915 images.\nSeatBelt-detection are annotated in YOLOv8 format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Fit within)\n* Grayscale (CRT phosphor)\n\nThe following augmentation was applied to create 3 versions of each source image:\n\n\n"
+    }
+  },
+  "seatbelt-detection-lb1ec": {
+    "key": "seatbelt-detection-lb1ec",
+    "path": "/kaggle/input/datasets/loliwibu/day-52-dataset/day-52-seatbelt/seatbelt-detection.v4i.yolov8__unzipped",
+    "classes": [
+      "no-seatbelt",
+      "seatbelt"
+    ],
+    "url": "https://universe.roboflow.com/seatbelttraining-7yh0f/seatbelt-detection-lb1ec/dataset/4",
+    "license": "CC BY 4.0",
+    "version": 4,
+    "counts": {
+      "train": 7323,
+      "val": 696,
+      "test": 352
+    },
+    "metadata": {
+      "README.dataset.txt": "# seatbelt-detection > 2022-09-27 7:31pm\nhttps://universe.roboflow.com/seatbelttraining-7yh0f/seatbelt-detection-lb1ec\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n",
+      "README.roboflow.txt": "\nseatbelt-detection - v4 2022-09-27 7:31pm\n==============================\n\nThis dataset was exported via roboflow.com on June 15, 2023 at 4:36 AM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 8371 images.\nSeatbelt are annotated in YOLOv8 format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 416x416 (Stretch)\n* Grayscale (CRT phosphor)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Equal probability of one of the following 90-degree rotations: none, clockwise, counter-clockwise\n* Random exposure adjustment of between -25 and +25 percent\n* Salt and pepper noise was applied to 5 percent of pixels\n\n\n"
+    }
+  },
+  "seatbelt_and_mobile_detection-1qojv-682lh": {
+    "key": "seatbelt_and_mobile_detection-1qojv-682lh",
+    "path": "/kaggle/input/datasets/loliwibu/day-52-dataset/day-52-seatbelt/seatbelt_and_mobile_detection.v1i.yolov8__unzipped",
+    "classes": [
+      "mobile",
+      "no-seatbelt",
+      "seatbelt"
+    ],
+    "url": "https://universe.roboflow.com/skrpis/seatbelt_and_mobile_detection-1qojv-682lh/dataset/1",
+    "license": "CC BY 4.0",
+    "version": 1,
+    "counts": {
+      "train": 4663,
+      "val": 1419,
+      "test": 463
+    },
+    "metadata": {
+      "README.dataset.txt": "# seatbelt_and_mobile_detection > 2025-04-11 7:02am\nhttps://universe.roboflow.com/skrpis/seatbelt_and_mobile_detection-1qojv-682lh\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n",
+      "README.roboflow.txt": "\nseatbelt_and_mobile_detection - v1 2025-04-11 7:02am\n==============================\n\nThis dataset was exported via roboflow.com on December 1, 2026 at 8:08 AM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 6547 images.\nSeat-belt-and-mob-licence-plate-seatbelt-seatbelt-passengers-driver-actions are annotated in YOLOv8 format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nNo image augmentation techniques were applied.\n\n\n"
+    }
+  }
+}

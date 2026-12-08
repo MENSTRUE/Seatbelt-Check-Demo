@@ -1,0 +1,11 @@
+{
+  "sha256": "61530ddd48c64291792fe6989e6d0b1e4e3c8ba1ff5819e8356dd6d1eeacb4c5",
+  "counts": {
+    "test": 158,
+    "train": 6102,
+    "val": 285
+  },
+  "excluded": 0,
+  "dhash_collision_groups": 0,
+  "limitations": "No exhaustive near-duplicate or video-group verification; original test history unknown"
+}

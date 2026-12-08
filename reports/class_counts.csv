@@ -1,0 +1,13 @@
+source,class_name,boxes
+seat-belt-3qghu,SeatBelt,5734
+seat-belt-3qghu,NoSeatBelt,2449
+seat-belt-detection-udcfg,seat_belt,2556
+seatbelt-detection-fimwe,seatbelt worn,1968
+seatbelt-detection-fimwe,no seatbelt,2506
+seatbelt-detection-fimwe,helmet worn,310
+seatbelt-detection-fimwe,no-helmet,723
+seatbelt-detection-lb1ec,seatbelt,6646
+seatbelt-detection-lb1ec,no-seatbelt,1805
+seatbelt_and_mobile_detection-1qojv-682lh,no-seatbelt,3678
+seatbelt_and_mobile_detection-1qojv-682lh,seatbelt,3953
+seatbelt_and_mobile_detection-1qojv-682lh,mobile,1003

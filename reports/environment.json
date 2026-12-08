@@ -1,0 +1,27 @@
+{
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "ultralytics": "8.4.229",
+  "cuda": true,
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "root": "/kaggle/input/datasets/loliwibu/day-52-dataset",
+  "configs": [
+    {
+      "name": "baseline",
+      "weights": "yolo11n.pt",
+      "epochs": 35,
+      "imgsz": 640,
+      "batch": 16,
+      "lr0": 0.001
+    },
+    {
+      "name": "candidate",
+      "weights": "yolo11s.pt",
+      "epochs": 45,
+      "imgsz": 640,
+      "batch": 12,
+      "lr0": 0.0007
+    }
+  ]
+}
