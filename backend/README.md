@@ -1,77 +1,56 @@
 # Backend — Seatbelt Check Demo API
 
-**Status: implemented and tested locally (pytest, 10 tests passing against the real ONNX model).**
-FastAPI service that runs the verified YOLO11n ONNX export with ONNX Runtime (CPU). No PyTorch or Ultralytics needed at runtime.
+**Status: berjalan dan diuji lokal** (10 tes `pytest` lulus pada 2026-12-09, Linux/Python 3.12, commit `15ee927`; berjalan juga di mesin Windows pengembang menurut screenshot). Layanan FastAPI yang menjalankan ekspor ONNX YOLO11n lewat ONNX Runtime (CPU). Tidak membutuhkan PyTorch/Ultralytics saat runtime.
 
-## What the model is (and is not)
-| Item | Value (source) |
-|---|---|
-| Task | Object detection, 2 classes: `0 seatbelt`, `1 no_seatbelt` (ONNX metadata `names`) |
-| File | `models/champion_best.onnx`, SHA-256 `934d5fdd…a4d4` (matches `reports/onnx_verification.json`) |
-| Input / output | `images [1,3,640,640]` float32 0–1 RGB → `output0 [1,6,8400]` (cx, cy, w, h, 2 class scores) |
-| Selection | `baseline` (YOLO11n) chosen on validation (`reports/champion.json`) |
-| Test metrics | `reports/retained_test_metrics.json` — protocol: *retained source test; unknown prior exposure* |
+## Apa yang dilakukan model (dan tidak)
+Deteksi dua kelas: `0 = seatbelt`, `1 = no_seatbelt`. API juga mengembalikan **verdict tingkat gambar** (`no_seatbelt` / `seatbelt` / `inconclusive`) berupa **aturan turunan tanpa metrik akurasi tersendiri**. Rincian model: [model card](../docs/id/model_card.md).
 
-The API also returns an **image-level verdict** (`no_seatbelt` / `seatbelt` / `inconclusive`). This is a derived rule on top of the detections and has **no separately measured accuracy**.
-
-## Architecture
+## Struktur
 ```text
-backend/app
-├── main.py                 # app factory, CORS, model loading in lifespan
-├── core/config.py          # env-based settings (reads repo-root .env if present)
-├── inference/yolo_onnx.py  # letterbox (114 pad) -> ONNX Runtime -> class-aware NMS -> rescale
-├── schemas/prediction.py   # Pydantic response contracts
-├── services/predictor.py   # upload validation, verdict rule, report-backed model card
-└── api/routes/             # health.py, model.py, predict.py  (all under /api)
+backend/
+├── app/
+│   ├── main.py                  # app factory, CORS, muat model di lifespan
+│   ├── core/config.py           # konfigurasi dari environment (.env di root repo)
+│   ├── inference/yolo_onnx.py   # letterbox -> ONNX Runtime -> NMS per kelas
+│   ├── schemas/prediction.py    # kontrak Pydantic
+│   ├── services/predictor.py    # validasi unggahan, verdict, kartu model
+│   └── api/{deps.py, routes/{health,model,predict}.py}
+├── tests/ (conftest.py, test_api.py, test_inference.py)
+└── requirements.txt
 ```
-If the model fails to load, the API still starts and `/api/health` reports `degraded` with the reason.
 
-## Endpoints
-| Method | Path | Purpose |
+## Endpoint
+| Metode | Path | Fungsi |
 |---|---|---|
-| GET | `/api/health` | `{status, model_loaded, detail}` |
-| GET | `/api/model` | classes, input shape, SHA-256 + match with reports, validation/test metrics, claim boundaries |
-| POST | `/api/predict?conf=0.25&iou=0.45` | multipart `file` → verdict, detections (pixel xyxy in the original image), counts, timing |
+| GET | `/api/health` | Status API dan pemuatan model (`degraded` bila gagal) |
+| GET | `/api/model` | Kelas, bentuk input, SHA-256 + kecocokan dengan `reports/`, metrik val/test, batas klaim |
+| POST | `/api/predict?conf=0.25&iou=0.45` | `multipart file` → verdict, deteksi (piksel gambar asli), jumlah, waktu |
+Dokumen interaktif: `http://127.0.0.1:8000/docs`. Skema respons lengkap: [architecture.md](../docs/id/architecture.md#kontrak-api).
 
-Example response (real output on `assets/examples/test_prediction_01.jpg`):
-```json
-{"verdict": "seatbelt",
- "detections": [{"class_id": 0, "class_name": "seatbelt", "confidence": 0.5876,
-                 "box": {"x1": 261.2, "y1": 156.5, "x2": 408.4, "y2": 352.9}}],
- "counts": {"seatbelt": 1, "no_seatbelt": 0},
- "image": {"width": 640, "height": 640, "format": "JPEG"}}
-```
-Errors: `400` empty/corrupt image, `413` too large, `415` wrong type, `422` invalid thresholds, `503` model not loaded.
+Galat: `400` kosong/korup · `413` terlalu besar · `415` tipe tidak diizinkan · `422` parameter di luar rentang · `503` model belum dimuat.
 
-## Input validation and privacy
-- JPEG/PNG/WebP only, checked by MIME type **and** decoded format; max 8 MB and 40 MP (configurable).
-- EXIF orientation applied; images are processed in memory and never written to disk or logged.
+## Validasi dan privasi
+JPEG/PNG/WebP (MIME **dan** format hasil decode), maks 8 MB dan 40 MP, EXIF-transpose, `verify()`. Gambar hanya di memori; tidak disimpan/di-log.
 
-## Configuration (`.env` at repo root, all optional)
-| Variable | Default |
-|---|---|
-| `MODEL_PATH` | `models/champion_best.onnx` |
-| `REPORTS_DIR` | `reports` |
-| `MAX_UPLOAD_MB` / `MAX_IMAGE_PIXELS` | `8` / `40000000` |
-| `DEFAULT_CONF` / `DEFAULT_IOU` / `MAX_DETECTIONS` | `0.25` / `0.45` / `100` |
-| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000` |
+## Konfigurasi
+Variabel opsional di `.env` root repo: `MODEL_PATH`, `REPORTS_DIR`, `MAX_UPLOAD_MB`, `MAX_IMAGE_PIXELS`, `DEFAULT_CONF`, `DEFAULT_IOU`, `MAX_DETECTIONS`, `CORS_ORIGINS`. Tabel nilai bawaan: [deployment.md](../docs/id/deployment.md#konfigurasi-env-di-root-repo-contoh-envexample).
 
-## Run (Windows PowerShell)
+## Setup dan menjalankan (PowerShell)
 ```powershell
-cd backend
+Set-Location "D:\porto\100 day\day 52\backend"
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -v
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-# open http://127.0.0.1:8000/docs
 ```
-Or use the interactive launcher: `powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1`.
+Atau menu interaktif: `powershell -ExecutionPolicy Bypass -File ..\scripts\run.ps1`.
 
-## Tests
-`tests/test_api.py` covers health, model card vs reports (SHA match, classes, input shape), real-image prediction with box bounds, threshold monotonicity, blank image, wrong type, corrupt, empty and invalid threshold. `tests/test_inference.py` checks NMS.
-Verified 2026-12-09 on Linux, Python 3.12: **10 passed**. Not yet run on Windows by the maintainer.
+## Tes
+`test_api.py`: health; kartu model vs `reports/` (SHA, kelas, bentuk); prediksi gambar nyata dengan batas kotak; monotonisitas threshold; gambar kosong; tipe salah; gambar korup; berkas kosong; threshold tak valid. `test_inference.py`: NMS. Tes gambar nyata dilewati (`skip`) bila `assets/examples/test_prediction_*.jpg` tidak ada.
 
-## Known limitations
-- Letterbox uses Pillow bilinear resize; Ultralytics uses OpenCV, so scores can differ slightly (observed ≈0.55 vs 0.59 on one example).
-- CPU inference only (~70–110 ms per image in testing).
-- Verdict rule is unevaluated; test metrics have unknown prior exposure; single data source.
+## Troubleshooting
+Lihat [troubleshooting.md](../docs/id/troubleshooting.md) (kasus 1–7, 12–13).
+
+## Keterbatasan
+- Resize letterbox memakai Pillow; Ultralytics memakai OpenCV. Untuk gambar 640×640 letterbox identik; untuk ukuran lain **paritas belum diuji**.
+- CPU saja; tanpa autentikasi/rate limit; verdict belum divalidasi.

@@ -1,19 +1,21 @@
 # Scripts
 
-## `run.ps1` — interactive launcher (Windows PowerShell 5.1+)
+## `run.ps1` — peluncur interaktif (Windows PowerShell 5.1+)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1
 ```
-| Option | Action |
+| Opsi | Aksi |
 |---|---|
-| 1 | Check Python/Node/npm and compare `models\champion_best.onnx` SHA-256 with `reports\onnx_verification.json` |
-| 2 | Create `backend\.venv` and install `backend\requirements.txt` |
-| 3 | `npm install` in `frontend` |
-| 4 | Run backend tests (`pytest -v`) |
-| 5 / 6 | Start backend (port 8000) / frontend (port 5173) in their own windows |
-| 7 | Start both, wait for `/api/health`, open the browser |
-| 8 | Show health and model card from the API |
-| 9 | Send one image from the terminal (`curl.exe`) and print the verdict + boxes |
-| 10 | Production build of the frontend |
+| 1 | Periksa Python/Node/npm dan bandingkan SHA-256 `models\champion_best.onnx` dengan `reports\onnx_verification.json` |
+| 2 | Buat `backend\.venv` dan pasang `backend\requirements.txt` |
+| 3 | `npm install` di `frontend` |
+| 4 | Jalankan tes backend (`pytest -v`) |
+| 5 / 6 | Jalankan backend (port 8000) / frontend (port 5173) di jendela terpisah |
+| 7 | Jalankan keduanya, tunggu `/api/health`, buka browser |
+| 8 | Tampilkan health dan kartu model dari API |
+| 9 | Kirim satu gambar dari terminal (`curl.exe`) dan cetak verdict + kotak |
+| 10 | Build produksi frontend |
 
-Safety: the script only creates `backend\.venv` and `frontend\node_modules`; it does not delete or move project files. Stop servers by closing their windows or pressing `Ctrl+C` in them.
+**Keamanan:** skrip hanya membuat `backend\.venv` dan `frontend\node_modules`; tidak menghapus/memindahkan berkas proyek. Hentikan server dengan menutup jendelanya atau `Ctrl+C`.
+
+**Status:** dipakai pengembang di Windows (lihat screenshot); **belum diuji di mesin bersih**. Port tetap (8000/5173) — ubah di bagian atas skrip bila bentrok.
