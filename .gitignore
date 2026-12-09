@@ -65,3 +65,5 @@ desktop.ini
 !**/*.mlmodel
 !**/*.joblib
 !**/*.pkl
+
+_backup_*/
